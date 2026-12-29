@@ -1,0 +1,61 @@
+{
+  "name": "knowledge-hub",
+  "private": true,
+  "version": "1.0.3",
+  "author": "Bitwise",
+  "description": "Offline Game Knowledge Hub for IQ Touch Panel",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "electron:dev": "cross-env NODE_ENV=development electron .",
+    "electron:start": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "electron:build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "framer-motion": "^12.23.26",
+    "lucide-react": "^0.562.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.11.0",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "cross-env": "^7.0.3",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.bitwise.knowledgehub",
+    "productName": "Knowledge Hub",
+    "copyright": "Copyright © 2026 Bitwise",
+    "directories": {
+      "output": "dist_electron"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "!node_modules",
+      "!src/**/*",
+      "!README.md",
+      "!.gitignore",
+      "!dist_electron/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/knowledgehub.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Knowledge Hub"
+    }
+  }
+}
